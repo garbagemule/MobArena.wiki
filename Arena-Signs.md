@@ -19,7 +19,7 @@ To set up an arena sign, place a sign and use the following format on it:
 <template>    <-- Name of a template defined in signs.yml
 ```
 
-Once placed, the sign will begin to render the given [template](#sign-templates), and react to interaction events based on the [type](#sign-types).
+Once placed, the sign will begin to render the given [template](#sign-templates), and react to players interacting with it based on its [type](#sign-types).
 
 #### Example
 
