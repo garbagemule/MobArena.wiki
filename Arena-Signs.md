@@ -38,12 +38,7 @@ Note that all sign types can show the same information. What a sign _does_ when 
 
 A `join` sign using a [template](#sign-templates) called `welcome` for an arena named `jungle`:
 
-```
-[MA]
-jungle
-join
-welcome
-```
+![](img/arena-signs/join-sign.jpg)
 
 When clicked, this sign will cause the player to join the `jungle` arena. What is _shown_ on the sign depends on how the `welcome` template is defined.
 
@@ -72,16 +67,14 @@ A plain template called `click-me` with just a fixed text, useful for `join` sig
 
 ```
 click-me:
+- ''
 - 'Click me to'
 - 'join the arena!'
 ```
 
-This sign will always show the same two lines on the sign in-game:
+Note how there is an empty line (two single quotes `'`) to align the sign contents vertically. This sign will always show the same two lines on the sign in-game:
 
-```
-  Click me to
-join the arena!
-```
+![](img/arena-signs/click-to-join.jpg)
 
 To spice things up, look into [variables](#template-variables) and [states](#template-states).
 
@@ -113,8 +106,7 @@ A template called `progress` that uses two variables to show the wave progressio
 
 During an arena session, the sign might look something like this:
 
-     Progress
-    Wave: 3/12
+![](img/arena-signs/progress.jpg)
 
 
 ### Template States
@@ -144,14 +136,8 @@ survivors-idle:
 
 During an arena session, the sign might look like this:
 
-```
-Survivors
-   3/7
-```
+![](img/arena-signs/survivors-running.jpg)
 
 When the arena isn't running and no players are in the lobby, it will look like this:
 
-```
-Survivors
-    -
-```
+![](img/arena-signs/survivors-idle.jpg)
