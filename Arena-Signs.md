@@ -23,7 +23,7 @@ Once placed, the sign will begin to render the given [template](#sign-templates)
 
 #### Example
 
-For an arena named `jungle`, here's how to set up a [`join`](#sign-types) that uses a [template](#sign-templates) called `welcome`:
+For an arena named `jungle`, here's how to set up an arena sign of the `join` [type](#sign-types) that uses a [template](#sign-templates) called `welcome`:
 
 ![](img/arena-signs/join-sign.jpg)
 
