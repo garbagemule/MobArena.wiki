@@ -1,58 +1,94 @@
-# Arena Signs
+**On this page:**
+* [Placing Arena Signs](./#placing-arena-signs)
+* [Sign Types](./#sign-types)
+* [Sign Templates](./#sign-templates)
+  * [Template Variables](./#template-variables)
+  * [Template States](./#template-states)
 
 Since v0.101, MobArena has native join, leave, and info signs. The signs use the templates stored in the `signs.yml` file in the MobArena plugin folder to display live information about specific arenas, and they recognize some of the different states that an arena can be in.
 
-## Setup
 
-To set up an arena sign, simply put down a sign and use the following format:
+## Placing Arena Signs
 
-    [MA]          <-- Needed by MobArena
-    <arena>       <-- Name of arena to show information about
-    <type>        <-- Sign type (join, leave, or info)
-    <template>    <-- Optional template name, defaults to <type>
+To set up an arena sign, place a sign and use the following format on it:
 
-For instance, let's assume that we have an arena called `castle` that we want to create a join sign for, and we want the sign to use the default join template. We would need to create a sign with the following three lines:
+```
+[MA]          <-- Needed by MobArena
+<arena>       <-- Name of arena to show information about
+<type>        <-- Sign type (join, leave, or info)
+<template>    <-- Name of a template defined in signs.yml
+```
 
-    [MA]
-    castle
-    join
+The first line must be exactly `[MA]`, and the second line must be the name of an arena.
 
-Note that there is no fourth line, because we are simply using the default join template.
+The following sections explain the `<type>` and `<template>` parts and how to use them.
 
-Now let's say we want to have an info sign for an arena called `jungle`, but we want it to use a template called `waves`:
 
-    [MA]
-    jungle
-    info
-    waves
+## Sign Types
 
-Here we use the template line to specify that we don't want to use the default info template, but rather a custom template we've defined in `signs.yml`.
+The third line on an arena sign is the sign _type_. MobArena supports the following three sign types:
 
-## Templates
+- `join` signs cause players to join the arena when clicked.
+- `leave` signs cause players to leave the arena when clicked.
+- `info` signs are plain signs with no interaction functionality.
 
-MobArena comes with some predefined default templates. You can edit these however you see fit, but it is highly recommended to just leave them as they are and instead define your own. To add a new template, simply add it to the bottom of `signs.yml` after the predefined templates. For instance, we could define a template called `waves` like so:
+Note that all sign types can show the same information. What a sign _does_ when interacted with is defined by its type. What a sign _displays_ is defined by its template.
 
-    waves:
-    - '<arena-name>'
-    - 'Wave: <current-wave>/<final-wave>'
+### Example
 
-This will show the current and final wave for an arena.
+A `join` sign using a [template](./#sign-templates) called `welcome` for an arena named `jungle`:
 
-### States
+```
+[MA]
+jungle
+join
+welcome
+```
 
-The templates support three different states for each template:
+When clicked, this sign will cause the player to join the `jungle` arena. What is _shown_ on the sign depends on how the `welcome` template is defined.
 
-- `idle` is when the arena is not running and no players are in the lobby
-- `joining` is when the arena is not running, but there is at least one player in the lobby
-- `running` is when an arena session is currently in progress
 
-To make a sign show different information depending on the state of the arena, simply define a new template with the same name, but append a dash and the state name to it. For example, if we have a template called `waves`, we can define a new template called `waves-idle` to be used when the arena isn't running.
+## Sign Templates
 
-States can be useful when wanting to show very specific details about an arena while it's running, but maybe nothing or an inviting message to join while not running.
+The fourth line on an arena sign is the sign _template_. Templates define what the arena signs display. Sign templates are defined in `signs.yml` in this format:
 
-### Variables
+```
+some-template:
+- 'First line'
+- 'Second line'
+- 'Third line'
+- 'Fourth line'
+```
 
-The templates support the following variables. Note that some variables only work or make sense in one or two states, and that they will resolve to "nonsense" values for states they don't support. It should be obvious which states each variable is valid for, but if not, just try them out and see how they work.
+The template name (`some-template` in this case) is what is used on the fourth line when placing an arena sign.
+
+Note that while the predefined templates in `signs.yml` can be changed, it is recommended to just leave them as they are and define new ones if that fit your needs.
+
+Sign templates can resolve a variety of different [variables](./#template-variables), and they can display different information in different [states](./#template-states). The following sections explain these two concepts and how to apply them.
+
+### Example
+
+A plain template called `click-me` with just a fixed text, useful for `join` signs (see [Sign Types](./#sign-types)):
+
+```
+click-me:
+- 'Click me to'
+- 'join the arena!'
+```
+
+This sign will always show the same two lines on the sign in-game:
+
+```
+  Click me to
+join the arena!
+```
+
+To spice things up, look into [variables](./#template-variables) and [states](./#template-states).
+
+
+### Template Variables
+
+Sign templates can resolve the following variables:
 
 - `<arena-name>` - name of the arena
 - `<min-players>` - min number of players
@@ -64,3 +100,58 @@ The templates support the following variables. Note that some variables only wor
 - `<final-wave>` - final wave number
 - `<lobby-players>` - number of players in the lobby
 - `<ready-players>` - number of players marked as ready in the lobby
+
+Note that some variables only work or make sense in one or two [states](./#template-states), and that they might resolve to nonsense values for states they don't support. It should be obvious which states each variable is valid for, but if not, just try them out and see how they work.
+
+#### Example
+
+A template called `progress` that uses two variables to show the wave progression for an arena that has a final wave configured:
+
+    progress:
+    - 'Progress'
+    - 'Wave: <current-wave>/<final-wave>'
+
+During an arena session, the sign might look something like this:
+
+     Progress
+    Wave: 3/12
+
+
+### Template States
+
+It is possible to show different information on the signs depending on the _state_ of an arena. This can be useful for showing session-specific details while the arena is running, but something else entirely when the arena isn't running.
+
+All templates exist in three different states:
+
+- `idle` is when the arena is not running and no players are in the lobby.
+- `joining` is when the arena is not running, but there is at least one player in the lobby.
+- `running` is when an arena session is currently in progress.
+
+To make a template show different information based on the state, create a new template with the same name as the base template, and append the state suffix, e.g. `-idle`.
+
+#### Example
+
+A template called `survivors` that uses [variables](./#template-variables) to show the number of live players, unless the arena is _idle_, in which case it just shows a dash (`-`):
+
+```
+survivors:
+- 'Survivors'
+- '<live-players>/<initial-players>'
+survivors-idle:
+- 'Survivors'
+- '-'
+```
+
+During an arena session, the sign might look like this:
+
+```
+Survivors
+   3/7
+```
+
+When the arena isn't running and no players are in the lobby, it will look like this:
+
+```
+Survivors
+    -
+```
