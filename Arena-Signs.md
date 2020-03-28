@@ -1,9 +1,9 @@
 **On this page:**
-* [Placing Arena Signs](./#placing-arena-signs)
-* [Sign Types](./#sign-types)
-* [Sign Templates](./#sign-templates)
-  * [Template Variables](./#template-variables)
-  * [Template States](./#template-states)
+* [Placing Arena Signs](#placing-arena-signs)
+* [Sign Types](#sign-types)
+* [Sign Templates](#sign-templates)
+  * [Template Variables](#template-variables)
+  * [Template States](#template-states)
 
 Since v0.101, MobArena has native join, leave, and info signs. The signs use the templates stored in the `signs.yml` file in the MobArena plugin folder to display live information about specific arenas, and they recognize some of the different states that an arena can be in.
 
