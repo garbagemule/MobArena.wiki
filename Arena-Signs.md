@@ -19,9 +19,13 @@ To set up an arena sign, place a sign and use the following format on it:
 <template>    <-- Name of a template defined in signs.yml
 ```
 
-The first line must be exactly `[MA]`, and the second line must be the name of an arena.
+Once placed, the sign will begin to render the given [template](#sign-templates), and react to interaction events based on the [type](#sign-types).
 
-The following sections explain the `<type>` and `<template>` parts and how to use them.
+#### Example
+
+For an arena named `jungle`, here's how to set up a [`join`](#sign-types) that uses a [template](#sign-templates) called `welcome`:
+
+![](img/arena-signs/join-sign.jpg)
 
 
 ## Sign Types
@@ -32,15 +36,7 @@ The third line on an arena sign is the sign _type_. MobArena supports the follow
 - `leave` signs cause players to leave the arena when clicked.
 - `info` signs are plain signs with no interaction functionality.
 
-Note that all sign types can show the same information. What a sign _does_ when interacted with is defined by its type. What a sign _displays_ is defined by its template.
-
-#### Example
-
-A `join` sign using a [template](#sign-templates) called `welcome` for an arena named `jungle`:
-
-![](img/arena-signs/join-sign.jpg)
-
-When clicked, this sign will cause the player to join the `jungle` arena. What is _shown_ on the sign depends on how the `welcome` template is defined.
+Note that all sign types can show the same information. What a sign _does_ when interacted with is defined by its type. What a sign _displays_ is defined by its [template](#sign-templates).
 
 
 ## Sign Templates
