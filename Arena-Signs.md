@@ -34,7 +34,7 @@ The third line on an arena sign is the sign _type_. MobArena supports the follow
 
 Note that all sign types can show the same information. What a sign _does_ when interacted with is defined by its type. What a sign _displays_ is defined by its template.
 
-### Example
+#### Example
 
 A `join` sign using a [template](#sign-templates) called `welcome` for an arena named `jungle`:
 
@@ -66,7 +66,7 @@ Note that while the predefined templates in `signs.yml` can be changed, it is re
 
 Sign templates can resolve a variety of different [variables](#template-variables), and they can display different information in different [states](#template-states). The following sections explain these two concepts and how to apply them.
 
-### Example
+#### Example
 
 A plain template called `click-me` with just a fixed text, useful for `join` signs (see [Sign Types](#sign-types)):
 
