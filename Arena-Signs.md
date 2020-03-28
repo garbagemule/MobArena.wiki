@@ -36,7 +36,7 @@ Note that all sign types can show the same information. What a sign _does_ when 
 
 ### Example
 
-A `join` sign using a [template](./#sign-templates) called `welcome` for an arena named `jungle`:
+A `join` sign using a [template](#sign-templates) called `welcome` for an arena named `jungle`:
 
 ```
 [MA]
@@ -64,11 +64,11 @@ The template name (`some-template` in this case) is what is used on the fourth l
 
 Note that while the predefined templates in `signs.yml` can be changed, it is recommended to just leave them as they are and define new ones if that fit your needs.
 
-Sign templates can resolve a variety of different [variables](./#template-variables), and they can display different information in different [states](./#template-states). The following sections explain these two concepts and how to apply them.
+Sign templates can resolve a variety of different [variables](#template-variables), and they can display different information in different [states](#template-states). The following sections explain these two concepts and how to apply them.
 
 ### Example
 
-A plain template called `click-me` with just a fixed text, useful for `join` signs (see [Sign Types](./#sign-types)):
+A plain template called `click-me` with just a fixed text, useful for `join` signs (see [Sign Types](#sign-types)):
 
 ```
 click-me:
@@ -83,7 +83,7 @@ This sign will always show the same two lines on the sign in-game:
 join the arena!
 ```
 
-To spice things up, look into [variables](./#template-variables) and [states](./#template-states).
+To spice things up, look into [variables](#template-variables) and [states](#template-states).
 
 
 ### Template Variables
@@ -101,7 +101,7 @@ Sign templates can resolve the following variables:
 - `<lobby-players>` - number of players in the lobby
 - `<ready-players>` - number of players marked as ready in the lobby
 
-Note that some variables only work or make sense in one or two [states](./#template-states), and that they might resolve to nonsense values for states they don't support. It should be obvious which states each variable is valid for, but if not, just try them out and see how they work.
+Note that some variables only work or make sense in one or two [states](#template-states), and that they might resolve to nonsense values for states they don't support. It should be obvious which states each variable is valid for, but if not, just try them out and see how they work.
 
 #### Example
 
@@ -131,7 +131,7 @@ To make a template show different information based on the state, create a new t
 
 #### Example
 
-A template called `survivors` that uses [variables](./#template-variables) to show the number of live players, unless the arena is _idle_, in which case it just shows a dash (`-`):
+A template called `survivors` that uses [variables](#template-variables) to show the number of live players, unless the arena is _idle_, in which case it just shows a dash (`-`):
 
 ```
 survivors:
