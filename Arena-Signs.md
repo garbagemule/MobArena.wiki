@@ -68,9 +68,13 @@ click-me:
 - 'join the arena!'
 ```
 
-Note how there is an empty line (two single quotes `'`) to align the sign contents vertically. This sign will always show the same two lines on the sign in-game:
+Note how there is an empty line (two single quotes `'`) to align the sign contents vertically. To use the template for a `join` sign for an arena called `jungle`:
 
-![](img/arena-signs/click-to-join.jpg)
+![](img/arena-signs/click-me-spec.jpg)
+
+This sign will always show the same two lines on the sign in-game:
+
+![](img/arena-signs/click-me.jpg)
 
 To spice things up, look into [variables](#template-variables) and [states](#template-states).
 
@@ -99,6 +103,10 @@ A template called `progress` that uses two variables to show the wave progressio
     progress:
     - 'Progress'
     - 'Wave: <current-wave>/<final-wave>'
+
+To use the template for an `info` sign for an arena called `jungle`:
+
+![](img/arena-signs/progress-spec.jpg)
 
 During an arena session, the sign might look something like this:
 
@@ -129,6 +137,10 @@ survivors-idle:
 - 'Survivors'
 - '-'
 ```
+
+To use the template for an `info` sign for an arena called `jungle`:
+
+![](img/arena-signs/survivors-spec.jpg)
 
 During an arena session, the sign might look like this:
 
