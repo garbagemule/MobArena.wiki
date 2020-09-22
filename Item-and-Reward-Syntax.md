@@ -28,13 +28,13 @@ The different syntax forms work as follows:
 - Potions and tipped arrows use the [PotionType enum of the Bukkit API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html) as data values. Prefix potion types with `strong_` to get level II potions or `long_` to get extended duration potions.
 - Wool and dyes use the [DyeColor enum of the Bukkit API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/DyeColor.html).
 
-**Enchantments** can be added to items that support them. The syntax is an extension of the normal item syntax, where we add a space, and then a semicolon-separated list of pairs of [enchantment names](https://minecraft.gamepedia.com/Enchanting#Summary_of_enchantments) and a level:
+**Enchantments** can be added to items that support them. The syntax is an extension of the normal item syntax, where we add a space, and then a semicolon-separated list of pairs of _namespaced enchantment ID_ and a level:
 
 - Use `<item> <ench>:<lvl>` if you want to add a single enchantment to an item.
 - Use `<item> <ench>:<lvl>;<ench>:<lvl>` if you want to add two enchantments to an item.
 - Use `<item> <ench>:<lvl>;<ench>:<lvl>;<ench>:<lvl>` for three enchantments, and so on...
 
-The `<item>` portion is just normal item syntax as described above, i.e. `<id>` or `<id>:<amount>`, etc. The enchantment names must be all lowercase and with underscores instead of spaces, e.g. `bane_of_arthropods` for Bane of Arthropods and `fire_protection` for Fire Protection. It is simpler than it sounds. Check out the examples below.
+The `<item>` portion is just normal item syntax as described above, i.e. `<id>` or `<id>:<amount>`, etc. The `<ench>` portion is a namespaced ID, e.g. `bane_of_arthropods` for Bane of Arthropods or `fire_protection` for Fire Protection. A list of enchantments can be found [here](https://minecraft.gamepedia.com/Enchanting#Summary_of_enchantments). To find the namespaced ID for an enchantment, follow the link to the details page for the enchantment and look in the _Data values_ section. As an example, the namespaced ID for [Sweeping Edge](https://minecraft.gamepedia.com/Sweeping_Edge#Data_values) is `sweeping` according to its details page. It is simpler than it sounds. Check out the examples below.
 
 By adding enchantments to an **enchanted book** item, the enchantments are stored in the book rather than the book itself getting enchanted.
 
