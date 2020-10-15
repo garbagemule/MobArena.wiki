@@ -1,7 +1,6 @@
 ### Frequently asked questions
 Here you can find the most asked questions about MobArena, if you cannot find an answer to your question please join our discord over at: [Instant Invite Link](https://discord.com/invite/5tnwQvC).
-
-
+****
 **Potions turn into water bottles?**
 This is a known bug in 1.8. You can get around it by setting unbreakable weapons to false in your classes.
 
