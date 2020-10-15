@@ -1,3 +1,5 @@
-This page is still in the making!
+_This page is still in the making..._
 
-If you need support, join our Discord and come chat with us
+
+### Frequently asked questions
+Here you can find the most asked questions about MobArena, if you cannot find an answer to your question please join our discord over at: [Instant Invite Link](https://discord.com/invite/5tnwQvC).
