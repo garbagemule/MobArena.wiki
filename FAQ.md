@@ -1,7 +1,7 @@
 ### Frequently asked questions
 Here you can find the most asked questions about MobArena, if you cannot find an answer to your question please join our discord over at: [Instant Invite Link](https://discord.com/invite/5tnwQvC).
 ****
-**Can i use MythicMobs in MobArena?**
+**Can I use MythicMobs in MobArena?**
 <br>Yes! Use the addition to mobarena, created by Sait. Please use the documentation in the readme of this github page for more information. 
 https://github.com/SaitDev/MobArenaExtension
 
