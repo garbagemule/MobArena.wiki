@@ -5,6 +5,9 @@ Here you can find the most asked questions about MobArena, if you cannot find an
 <br>Yes! Use the addition to mobarena, created by Sait. Please use the documentation in the readme of this github page for more information. 
 https://github.com/SaitDev/MobArenaExtension
 
+**My Citizens NPC disappear in the arena**
+<br>You cannot put entities inside the arena region. You can get around this by putting the NPC one block outside of the region and protect it using another plugin.
+
 **Potions turn into water bottles?**
 <br>This is a known bug in 1.8. You can get around it by setting unbreakable weapons to false in your classes.
 
