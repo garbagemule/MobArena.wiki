@@ -18,7 +18,7 @@ https://github.com/SaitDev/MobArenaExtension
 <br>Almost certainly the plugin Worldguard. Check for a worldguard region that overlaps your mobarena, and set the damage-animals flag to allow.
 
 **Can I block a certain type of item from the MyItems class?**
-No, this is not possible at this point in time.
+<br>No, this is not possible at this point in time.
 
 **Can I make it so MyItems remember what items have been used when they leave the arena?**
-No, this is not possible at this point in time.
+<br>No, this is not possible at this point in time.
