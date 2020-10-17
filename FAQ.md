@@ -8,6 +8,9 @@ https://github.com/SaitDev/MobArenaExtension
 **My Citizens NPC disappear in the arena**
 <br>You cannot put entities inside the arena region. You can get around this by putting the NPC one block outside of the region and protect it using another plugin.
 
+**Leaving so soon?**
+<br>You exited the arena region. Go back into setup mode and make sure the region is covering the whole arena, the region needs to be a 3D-box.
+
 **How do I enchant items in the config?**
 <br>You can read about this here: [Item-and-Reward-Syntax](https://github.com/garbagemule/MobArena/wiki/Item-and-Reward-Syntax)
 
