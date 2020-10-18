@@ -10,11 +10,13 @@ The default arena setup is only meant as a starting point, so you may want to co
 * [[Setting up the waves]]
 * [[MobArena Commands]]
 
-Also make sure to have a look at the [[Item and Reward Syntax]] page, if you're planning to change the classes or the rewards. MobArena uses its own semi-compact item syntax in the config-file, so you'll need to get familiar with it to get things like enchantments and sub-types to work.
+Also make sure to have a look at the [[Item and Reward Syntax]] page if you're planning to change the classes or the rewards. MobArena uses its own semi-compact item syntax in the config-file, so you'll need to get familiar with it to get things like enchantments and sub-types to work.
 
 ### More information
 
-Always make sure to check the pages on the wiki when you're in doubt - 99% of the information you'll ever need is right here. Check out the [[list of wiki pages|https://github.com/garbagemule/MobArena/wiki/_pages]] to see if maybe you'd be able to find your answer there. You can also check the project pages on [[Spigot|https://www.spigotmc.org/resources/mobarena.34110/]] and [[Bukkit|http://dev.bukkit.org/bukkit-plugins/mobarena/]].
+Always make sure to check the pages on the wiki when you're in doubt - 99% of the information you'll ever need is right here. If you can't find what you're looking for in the documentation, make sure to visit the [[FAQ]] to see if your question has already been asked and answered. Otherwise, feel free to hop on Discord.
+
+You can also check the project pages on [[Spigot|https://www.spigotmc.org/resources/mobarena.34110/]] and [[Bukkit|http://dev.bukkit.org/bukkit-plugins/mobarena/]].
 
 ### Suggestions, bugs, etc.
 
