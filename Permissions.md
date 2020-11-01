@@ -2,16 +2,9 @@
 
 - [1. Sane Defaults](#1-sane-defaults)
 - [2. Permission Groups](#2-permission-groups)
-  * [2.1. LuckPerms Example](#21-luckperms-example)
 - [3. Arenas](#3-arenas)
-  * [3.1. LuckPerms Example](#31-luckperms-example)
 - [4. Classes](#4-classes)
-  * [4.1. LuckPerms Example](#41-luckperms-example)
 - [5. Commands](#5-commands)
-  * [5.1. User Commands](#51-user-commands)
-  * [5.2. Admin Commands](#52-admin-commands)
-  * [5.3. Setup Commands](#53-setup-commands)
-  * [5.4. LuckPerms Example](#54-luckperms-example)
 - [6. Miscellaneous](#6-miscellaneous)
 
 
