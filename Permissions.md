@@ -44,7 +44,7 @@ The rest of the page assumes that there are three permission groups:
 If you don't already have these groups, create them now.
 
 
-### 2.1. LuckPerms Example
+#### 2.1. LuckPerms Example
 
 Use the `/lp creategroup` command to create the `gladiator` and `admin` groups (`default` already exists):
 
@@ -80,7 +80,7 @@ To prevent the `default` group from using `jungle` and `island`, _revoke_ the pe
 Because the `gladiator` group inherits from the `default` group, it may be necessary to explicitly _grant_ permission to the `jungle` and `island` arenas.
 
 
-### 3.1. LuckPerms Example
+#### 3.1. LuckPerms Example
 
 Use the `/lp group <group> permission set <perm> <value>` command to revoke and grant permissions to the `default` and `gladiator` groups.
 
@@ -111,7 +111,7 @@ Because MobArena is _permissive by default_, we don't have to do anything to giv
 To prevent the `default` group from using `Knight`, _revoke_ the permissions from the group.
 
 
-### 4.1. LuckPerms Example
+#### 4.1. LuckPerms Example
 
 Use the `/lp group <group> permission set <perm> <value>` command to revoke and grant permissions to the `default` and `gladiator` groups.
 
@@ -131,7 +131,7 @@ MobArena commands are divided into three different groups: user, admin, and setu
 Each one of these groups have a _parent permission node_ that can be used to control access to the entire command group.
 
 
-### 5.1. User Commands
+#### 5.1. User Commands
 
 Parent node: `mobarena.use`
 
@@ -147,7 +147,7 @@ Parent node: `mobarena.use`
 | `/ma notready`   | `mobarena.use.notready`   |
 
 
-### 5.2. Admin Commands
+#### 5.2. Admin Commands
 
 Parent node: `mobarena.admin`
 
@@ -160,7 +160,7 @@ Parent node: `mobarena.admin`
 | `/ma force`   | - `mobarena.admin.force`   |
 
 
-### 5.3. Setup Commands
+#### 5.3. Setup Commands
 
 Parent node: `mobarena.setup`
 
@@ -182,7 +182,7 @@ Parent node: `mobarena.setup`
 | `/ma autogenerate`      | `mobarena.setup.autogenerate` |
 
 
-### 5.4. LuckPerms Example
+#### 5.4. LuckPerms Example
 
 Use the `/lp group <group> permission set <perm> <value>` command to grant permissions to the `admin` group:
 
