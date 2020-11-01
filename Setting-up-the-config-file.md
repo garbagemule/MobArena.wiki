@@ -106,6 +106,8 @@ MobArena allows you to just bring your own items into the arena via the implicit
 
 For a smooth, own-items-only experience, ditch the signs and set the per-arena setting `default-class` to `myitems`.
 
+**Note:** To prevent item smuggling/duping, MobArena removes Ender Chests, Ender Pearls, Shulker Shells, and Shulker Boxes from player inventories in the lobby. The items are not removed completely; they are still restored when players die in or leave the arena.
+
 ### Slot-specific armor nodes
 
 If you want to use off-hand items, or if you just want to be explicit about which items go where in the armor slots, use the optional slot-specific armor nodes: `helmet`, `chestplate`, `leggings`, `boots`, `offhand`. In the example above, the **Tank** class gets a shield in its off-hand slot along with full diamond armor from the other slot-specific nodes.
