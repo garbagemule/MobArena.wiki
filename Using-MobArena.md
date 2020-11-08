@@ -10,7 +10,7 @@
 
 ### Overview
 
-This page briefly describes the usage-commands of MobArena. Make sure to check out the [[MobArena Commands]] page for a list of all the commands. Remember that typing `/ma help` will get you a list of all available commands in-game, along with a (very) brief description of what the command does.
+This page briefly describes the usage-commands of MobArena. Make sure to check out the [[Commands]] page for a list of all the commands. Remember that typing `/ma help` will get you a list of all available commands in-game, along with a (very) brief description of what the command does.
 
 The commands covered on this page pertain to the usage-commands only, i.e. the commands that the players will use to interact with MobArena. The most basic commands are:
 
