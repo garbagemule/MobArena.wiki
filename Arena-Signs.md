@@ -83,7 +83,18 @@ To spice things up, look into [variables](#template-variables) and [states](#tem
 
 ### Template Variables
 
-Sign templates can resolve the following variables:
+Sign templates support two types of variables:
+
+- **Normal** variables, which are simple keys that will map to simple values.
+- **Indexed** variables, which are used to resolve list entries.
+
+Normal variables will cover most use cases, but indexed variables offer some additional insight and can bring a different kind of life to the arena signs.
+
+Note that some variables only work or make sense in one or two [states](#template-states), and that they might resolve to nonsense values for states they don't support. It should be obvious which states each variable is valid for, but if not, just try them out and see how they work.
+
+#### Normal Variables
+
+Standard, run-of-the-mill variables that resolve things like player counts and arena names. Sign templates can resolve the following normal variables:
 
 - `<arena-name>` - name of the arena
 - `<min-players>` - min number of players
@@ -94,9 +105,20 @@ Sign templates can resolve the following variables:
 - `<current-wave>` - current wave number
 - `<final-wave>` - final wave number
 - `<lobby-players>` - number of players in the lobby
-- `<ready-players>` - number of players marked as ready in the lobby
+- `<ready-players>` - number of players flagged as ready in the lobby
 
-Note that some variables only work or make sense in one or two [states](#template-states), and that they might resolve to nonsense values for states they don't support. It should be obvious which states each variable is valid for, but if not, just try them out and see how they work.
+#### Indexed Variables
+
+Dynamic variables that reference a specific index in a given list. The variable names all end with `-n`, where `n` must be replaced with a positive number denoting a position in the list. 
+
+Sign templates can resolve the following indexed variables:
+
+- `<arena-n>` - the n'th live arena player
+- `<lobby-n>` - the n'th player in the lobby
+- `<ready-n>` - the n'th player flagged as ready in the lobby
+- `<notready-n>` - the n'th player _not_ flagged as ready in the lobby
+
+That is, if an arena is currently in its lobby phase, `<ready-3>` will show the name of the third player in the list of players that have been flagged as ready (sorted by name) if at least three players are flagged as ready, otherwise it will be empty. This can be used to show lists of players similar to the player list columns on [[Leaderboards]].
 
 #### Example
 
@@ -119,10 +141,11 @@ During an arena session, the sign might look something like this:
 
 It is possible to show different information on the signs depending on the _state_ of an arena. This can be useful for showing session-specific details while the arena is running, but something else entirely when the arena isn't running.
 
-All templates exist in three different states:
+All templates exist in four different states:
 
 - `idle` is when the arena is not running and no players are in the lobby.
 - `joining` is when the arena is not running, but there is at least one player in the lobby.
+- `ready` is when all players in the lobby of an arena are flagged as ready.
 - `running` is when an arena session is currently in progress.
 
 To make a template show different information based on the state, create a new template with the same name as the base template, and append the state suffix, e.g. `-idle`.
