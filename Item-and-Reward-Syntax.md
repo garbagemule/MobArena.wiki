@@ -209,7 +209,8 @@ While this feature may seem useless in and of itself, it can be combined with [r
 | `all(dirt, bone)` | a dirt block and a bone |
 | `random(dirt, bone)` | a dirt block or a bone |
 | `nothing` | nothing |
-| `random(all(dirt, bone), all(stick, stone))` | _either_ a dirt block and a bone, _or_ a stick and a stone |
+| `random(all(dirt, bone), all(stick, stone))` | _either_ dirt + bone _or_ stick + stone |
 | `all(random(dirt, bone), random(stick, stone))` | a dirt block or a bone, _and_ a stick or a stone |
 | `random(all(dirt, bone), nothing)` | _either_ a dirt block and a bone, _or_ nothing |
 | `all(random(nothing, bone), random(nothing, stone))` | _maybe_ a bone, and _maybe_ a stone |
+| `random(bone, nothing, nothing, nothing)` | 25 % chance to get a bone, 75 % chance to get nothing |
