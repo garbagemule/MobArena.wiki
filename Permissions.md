@@ -58,50 +58,48 @@ Note that you may need to set a higher weight than 100 if your `default` group h
 
 ## 3. Arenas
 
-Arena permissions follow the format `mobarena.arenas.<name>`, where `<name>` is the arena name as seen in the config-file.
-It is _case-sensitive_, so if you have an arena named `Gauntlet`, the correct permission key will be `mobarena.arenas.Gauntlet`.
-If you have an arena named `airstrip`, the correct permission key will be `mobarena.arenas.airstrip`.
+Arena permissions follow the format `mobarena.arenas.<slug>`, where `<slug>` is the `kebab-case` version of the arena name, i.e. lowercase and with dashes for spaces.
+For example, if you have an arena named "Tropical Island", the correct permission key will be `mobarena.arenas.tropical-island`.
 
-Assuming we have arenas `castle`, `jungle`, and `island`:
+Assuming we have arenas named Castle (`castle`), Jungle (`jungle`), and Area 52 (`area-52`):
 
-- The `default` permission group should only have access to the `castle` arena, but _not_ `jungle` and `island`.
+- The `default` permission group should only have access to Castle, but _not_ Jungle and Area 52.
 - The `gladiator` group should have access to all three arenas.
 
-Because MobArena is _permissive by default_, we don't have to do anything to give `default` access to `castle`.
-To prevent the `default` group from using `jungle` and `island`, _revoke_ the permissions from the group.
+Because MobArena is _permissive by default_, we don't have to do anything to give `default` access to Castle.
+To prevent the `default` group from using Castle and Area 52, _revoke_ the permissions from the group.
 
-Because the `gladiator` group inherits from the `default` group, it may be necessary to explicitly _grant_ permission to the `jungle` and `island` arenas.
+Because the `gladiator` group inherits from the `default` group, it may be necessary to explicitly _grant_ permission to Jungle and Area 52.
 
 
 #### 3.1. LuckPerms Example
 
 Use the `/lp group <group> permission set <perm> <value>` command to revoke and grant permissions to the `default` and `gladiator` groups.
 
-First, revoke permission for the `default` group:
+First, revoke permissions for the `default` group:
 
     /lp group default permission set mobarena.arenas.jungle false
-    /lp group default permission set mobarena.arenas.island false
+    /lp group default permission set mobarena.arenas.area-52 false
 
-Then, grant permission for the `gladiator` group:
+Then, grant permissions for the `gladiator` group:
 
     /lp group gladiator permission set mobarena.arenas.jungle true
-    /lp group gladiator permission set mobarena.arenas.island true
+    /lp group gladiator permission set mobarena.arenas.area-52 true
 
 
 
 ## 4. Classes
 
-Class permissions follow the format `mobarena.arenas.<name>`, where `<name>` is the class name as seen in the config-file.
-It is _case-sensitive_, so if you have a class named `Knight`, the correct permission key will be `mobarena.classes.Knight`.
-If you have a class named `dingus`, the correct permission key will be `mobarena.classes.dingus`.
+Class permissions follow the format `mobarena.arenas.<slug>`, where `<slug>` is the `kebab-case` version of the class name, i.e. lowercase and with dashes for spaces.
+For example, if you have a class named "Heavy Arnold", the correct permission key will be `mobarena.classes.heavy-arnold`.
 
-Assuming we have classes `Archer`, `Knight`, and `Tank`:
+Assuming we have classes Archer (`archer`), Knight (`knight`), and Beast Master (`beast-master`):
 
-- The `default` permission group should only have access to the `Archer` and `Tank` classes, but _not_ `Knight`.
+- The `default` permission group should only have access to Archer and Knight, but _not_ Beast Master.
 - The `gladiator` group should have access to all three classes.
 
-Because MobArena is _permissive by default_, we don't have to do anything to give `default` access to `Archer` and `Tank`.
-To prevent the `default` group from using `Knight`, _revoke_ the permissions from the group.
+Because MobArena is _permissive by default_, we don't have to do anything to give `default` access to Archer and Knight.
+To prevent the `default` group from using Beast Master, _revoke_ the permission from the group.
 
 
 #### 4.1. LuckPerms Example
@@ -110,11 +108,11 @@ Use the `/lp group <group> permission set <perm> <value>` command to revoke and 
 
 First, revoke permission for the `default` group:
 
-    /lp group default permission set mobarena.classes.Knight false
+    /lp group default permission set mobarena.classes.beast-master false
 
 Then, grant permission for the `gladiator` group:
 
-    /lp group gladiator permission set mobarena.classes.Knight true
+    /lp group gladiator permission set mobarena.classes.beast-master true
 
 
 
@@ -144,13 +142,14 @@ Parent node: `mobarena.use`
 
 Parent node: `mobarena.admin`
 
-| Command       | Permission                 |
-| ------------- | -------------------------- |
-| `/ma enable`  | - `mobarena.admin.enable`  |
-| `/ma disable` | - `mobarena.admin.enable`  |
-| `/ma kick`    | - `mobarena.admin.kick`    |
-| `/ma restore` | - `mobarena.admin.restore` |
-| `/ma force`   | - `mobarena.admin.force`   |
+| Command         | Permission                   |
+| --------------- | ---------------------------- |
+| `/ma enable`    | - `mobarena.admin.enable`    |
+| `/ma disable`   | - `mobarena.admin.enable`    |
+| `/ma kick`      | - `mobarena.admin.kick`      |
+| `/ma restore`   | - `mobarena.admin.restore`   |
+| `/ma force`     | - `mobarena.admin.force`     |
+| `/ma addreward` | - `mobarena.admin.addreward` |
 
 
 #### 5.3. Setup Commands
