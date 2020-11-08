@@ -8,6 +8,13 @@ Internally, MobArena works with what it calls _Things_. Things can essentially b
 - [Permissions](#permissions)
 - [Potion effects](#potion-effects)
 
+When used as rewards, it is also possible for Things to be groups of multiple Things, a random selection from a list of Things, or _nothing_:
+
+- [Advanced features](#advanced-features)
+  - [Grouping](#thing-grouping)
+  - [Randomization](#thing-randomization)
+  - [Nothing](#nothing)
+
 The following sections explain how each Thing works and where they are supported. For class items that are not supported by the item syntax, check out [[Class Chests]].
 
 # Items
@@ -162,3 +169,47 @@ The syntax forms work as follows:
 ### Notes
 
 - Potion effects can be used in classes and all waves without the `effect:` prefix by putting them in their designated `effects` node. Check [[Setting up the config-file]] and [[Setting up the waves]] for examples.
+
+# Advanced features
+
+- Use in: Rewards
+
+When it comes to rewards, MobArena has support for a few extra tricks in the form of [grouping](#thing-grouping), [randomization](#thing-randomization), and "nothing". The individual usefulness of these features is limited at best, but when combined, they provide a powerful and expressive mechanism for spicing up and balancing rewards.
+
+The following sections explain each individual feature in brief, but make sure to check out the Examples section below for concrete demonstrations of how they mesh together.
+
+### Thing grouping
+
+- Syntax: `all(<thing>, <thing>, ...)`
+
+Combine a list of two or more Things into one unit.
+
+A group consists of multiple Things, but it behaves like a single Thing when granted. This can be useful for rewarding item sets, e.g. full iron armor, a bow and some arrows, or a collection of potions.
+
+### Thing randomization
+
+- Syntax: `random(<thing>, <thing>, ...)`
+
+Pick a random entry from a list of two or more Things.
+
+Randomization always results in exactly one Thing from the given list. This is the default, internal mechanism used to treats bare lists of Things.
+
+### Nothing
+
+- Syntax: `nothing`
+
+The `nothing` keyword is an "empty operation" in that it doesn't do anything. If a player is rewarded `nothing`, that player will not get anything, not even a message saying they didn't get anything. They get nothing.
+
+While this feature may seem useless in and of itself, it can be combined with [randomization](#thing-randomization) to create "gaps" in reward lists so that a reward isn't _guaranteed_, or so that a [grouping](#thing-grouping) of rewards can be more varied.
+
+### Examples
+
+| Syntax | Result |
+| ------ | ------ |
+| `all(dirt, bone)` | a dirt block and a bone |
+| `random(dirt, bone)` | a dirt block or a bone |
+| `nothing` | nothing |
+| `random(all(dirt, bone), all(stick, stone))` | _either_ a dirt block and a bone, _or_ a stick and a stone |
+| `all(random(dirt, bone), random(stick, stone))` | a dirt block or a bone, _and_ a stick or a stone |
+| `random(all(dirt, bone), nothing)` | _either_ a dirt block and a bone, _or_ nothing |
+| `all(random(nothing, bone), random(nothing, stone))` | _maybe_ a bone, and _maybe_ a stone |
