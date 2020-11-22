@@ -104,7 +104,7 @@ The `classes`-section is slightly more complicated. It is divided into _class-br
 
 MobArena allows you to just bring your own items into the arena via the implicit 'My Items' class. What this means is that if you just place a sign in the lobby with the text My Items, you'll get the items that you had before joining the arena. Items are still restored on dying in or leaving the arena.
 
-For a smooth, own-items-only experience, ditch the signs and set the per-arena setting `default-class` to `myitems`.
+For a smooth, own-items-only experience, ditch the signs and set the per-arena setting `default-class` to `my-items`.
 
 **Note:** To prevent item smuggling/duping, MobArena removes Ender Chests, Ender Pearls, Shulker Shells, and Shulker Boxes from player inventories in the lobby. The items are not removed completely; they are still restored when players die in or leave the arena.
 
