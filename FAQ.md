@@ -69,3 +69,21 @@ Note that items like Ender Chests and Shulker Boxes (as well as some of the mate
 
 **Can I disable the inventory restore functionality for the My Items class?**\
 No, this is not currently supported. There is an [open issue](/garbagemule/MobArena/issues/552) about it.
+
+
+
+## Mobs
+
+**Why do bosses die in few hits with health set to `high` or `psycho`?**\
+This is because Spigot limits the "max max health" of mobs to 2048 by default (see [SPIGOT-299](https://hub.spigotmc.org/jira/browse/SPIGOT-299)), so when MobArena tries to set the health higher than that, Spigot throws an error.
+
+You can fix this by increasing the "max max health" property. Open `spigot.yml`, located in the server root folder, and change the `maxHealth` value from 2048.0 to something larger, e.g. 10000000.0 (ten million):
+
+```yml
+settings:
+  [...]
+  attribute:
+    maxHealth:
+      max: 10000000.0
+  [...]
+```
