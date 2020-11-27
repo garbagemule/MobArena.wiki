@@ -81,9 +81,9 @@ You can fix this by increasing the "max max health" property. Open `spigot.yml`,
 
 ```yml
 settings:
-  [...]
+  # ...
   attribute:
     maxHealth:
       max: 10000000.0
-  [...]
+
 ```
