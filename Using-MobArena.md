@@ -43,7 +43,7 @@ Sometimes it's hard to keep track of who hit the iron block and who didn't. To f
 
 ### Leaving
 
-When you're done playing in the arena, you have to leave it with the `/ma leave` command (unless the `spectate-after-death` setting in the config-file is set to `false`, in which case the command will be executed for you). You may also leave the lobby of an arena you didn't actually want to join, or if you just don't want to play anymore, and you don't want to wait for death.
+When you're done playing in the arena, you have to leave it with the `/ma leave` command (unless the `spectate-on-death` setting in the config-file is set to `false`, in which case the command will be executed for you). You may also leave the lobby of an arena you didn't actually want to join, or if you just don't want to play anymore, and you don't want to wait for death.
 
 Leaving an arena in progress has no consequences other than missing out on the fun! You'll still be given the rewards you earned up to this point. If you don't want your players to be able to leave arenas in progress, you can revoke the permission on a per-class basis. See the [[Setting up the config-file]] page for more information.
 
@@ -53,10 +53,10 @@ If you want to spectate an arena already in progress, use the `/ma spec` command
 
 Spectators cannot interact with the arena players or the monsters in the arena, nor with each other, so there should be no hooligan fights whatsoever.
 
-Note that when you die in an arena, you will automatically become a spectator, unless `spectate-after-death` is set to `false`.
+Note that when you die in an arena, you will automatically become a spectator, unless `spectate-on-death` is set to `false`.
 
 ### A note on inventories
 
-Once you have joined an arena, either for playing or for spectating, you are considered as *in the arena*. What this means is that MobArena will hold on to your inventory until you leave. You leave by typing `/ma leave`, either from the lobby or the arena, or after you've died. If the `spectate-after-death` option in the config-file is `false`, you are automatically kicked out of the arena when you die, so in that case, you won't have to do anything.
+Once you have joined an arena, either for playing or for spectating, you are considered as *in the arena*. What this means is that MobArena will hold on to your inventory until you leave. You leave by typing `/ma leave`, either from the lobby or the arena, or after you've died. If the `spectate-on-death` option in the config-file is `false`, you are automatically kicked out of the arena when you die, so in that case, you won't have to do anything.
 
-Inventories are stored on a per-player basis until they leave. Joining a new arena (or the same arena again) after finishing a session will not cause your inventory to be overwritten, even though it seems like you have no items. When you leave with the `/ma leave` command, all of your earned rewards from all sessions since you first joined will be granted. Of course, with `spectate-after-death` set to `false`, you will automatically leave after every session.
+Inventories are stored on a per-player basis until they leave. Joining a new arena (or the same arena again) after finishing a session will not cause your inventory to be overwritten, even though it seems like you have no items. When you leave with the `/ma leave` command, all of your earned rewards from all sessions since you first joined will be granted. Of course, with `spectate-on-death` set to `false`, you will automatically leave after every session.
