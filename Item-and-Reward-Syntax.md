@@ -192,7 +192,7 @@ A group consists of multiple Things, but it behaves like a single Thing when gra
 
 Pick a random entry from a list of two or more Things.
 
-Randomization always results in exactly one Thing from the given list. This is the default, internal mechanism used to treats bare lists of Things.
+Randomization always results in exactly one Thing from the given list. This is the default, internal mechanism used to treat bare lists of Things.
 
 ### Nothing
 
