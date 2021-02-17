@@ -71,7 +71,7 @@ I recommended leaving the update notifications on, and disabling commands like `
 
 The `classes`-section is slightly more complicated. It is divided into _class-branches_, where each branch denotes the _name of the class_, and each branch has mandatory nodes `items` and `armor`, as well as optional slot-specific armor nodes and optional nodes `effects`, `price`, `permissions`, `lobby-permissions`, `unbreakable-weapons`, and `unbreakable-armor`.
 
-**Note:** YAML is picky about how you type your items. Make sure you read the short [[Item and Reward Syntax]]-page and fully understand it before you attempt to modify the config file!
+**Note:** YAML is picky about how you type your items. Make sure you read the short [[Item and Reward Syntax]]-page and fully understand it before you attempt to modify the config file! 
 
     classes:
       Archer:
@@ -99,6 +99,8 @@ The `classes`-section is slightly more complicated. It is divided into _class-br
         items: iron_sword, hay_block:17
         armor: chainmail_helmet, chainmail_chestplate, chainmail_leggings, chainmail_boots
         price: $5
+
+To read about how to put enchantments on items please read the [[Item and Reward Syntax]]-page.
 
 ### Bring your own items
 
