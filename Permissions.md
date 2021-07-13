@@ -67,7 +67,7 @@ Assuming we have arenas named Castle (`castle`), Jungle (`jungle`), and Area 52 
 - The `gladiator` group should have access to all three arenas.
 
 Because MobArena is _permissive by default_, we don't have to do anything to give `default` access to Castle.
-To prevent the `default` group from using Castle and Area 52, _revoke_ the permissions from the group.
+To prevent the `default` group from using Jungle and Area 52, _revoke_ the permissions from the group.
 
 Because the `gladiator` group inherits from the `default` group, it may be necessary to explicitly _grant_ permission to Jungle and Area 52.
 
