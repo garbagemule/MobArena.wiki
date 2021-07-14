@@ -344,3 +344,36 @@ If you want to try a sample setup, here's one that you can use. Simply copy this
           abilities: fire-aura, throw-nearby
           effects: speed
           reward: diamond_helmet
+
+### Visualization
+
+To make everything a little more visual, the ASCII graph below plots this wave configuration for wave numbers up to 40:
+
+- The x-axis (left to right) is the wave numbers from 1 to 40.
+- The y-axis (up and down) is the wave definitions, where the top section is single waves, and the bottom section is the recurrent waves ordered by priority (in parentheses) in descending order from top to bottom (`def1` has lower priority than `def2`, so it is positioned lower in the graph).
+- `o` marks the "winning wave", meaning the wave that will spawn on the given wave number.
+- `x` marks a "candidate", meaning a wave that _could_ have spawned, had it not been for either a single wave or another recurrent wave with a higher priority.
+- `-` marks a non-spawn, meaning the given wave would not spawn on this wave number.
+
+```
+       boss4   - - - - - - - - - - - - - - - - - - - o - - - - - - - - - - - - - - - - - - - -
+     supply1   - - - - - - - - - - - - - - - - - - o - - - - - - - - - - - - - - - - - - - - -
+       boss3   - - - - - - - - - - - - - - - o - - - - - - - - - - - - - - - - - - - - - - - -
+    upgrade2   - - - - - - - - - - - - - o - - - - - - - - - - - - - - - - - - - - - - - - - -
+       boss2   - - - - - - - - - - - - o - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       boss1   - - - - - - - - o - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      swarm1   - - - - - - o - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+upgrade1 (7)   - - - - - - - - - o - - - - - - - - - x - - - - - - - - - o - - - - - - - - - o
+   spec1 (5)   - - - o - - - o - - - o - - - x - - - x - - - o - - - o - - - o - - - o - - - x
+    def2 (2)   - - - - o o x x x x o x x x o x o o x x o o o x o o o x o x o x o o o x o o o x
+    def1 (1)   o o o x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x
+
+               -------------------------------------------------------------------------------
+               | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+        wave   1 2 3 4 5 6 7 8 9 10  12  14  16  18  20  22  24  26  28  30  32  34  36  38  40
+```
+
+Notice how `def1` spawns only 3 times. The fourth time it would have spawned, `spec1` clashes, and it has a higher priority. After that, `def2` "takes over", because it has the same frequency and a higher priority. The reason it didn't start spawning sooner is because of the `wave: 5` in its definition.
+
+Additionally, the single waves always "win" over the recurrent waves, because they technically have infinite priority. After wave 20, the waves just keep spawning in the pattern defined by the recurrent waves.
