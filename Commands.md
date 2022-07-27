@@ -14,6 +14,7 @@ These commands can be issued by all players. They include joining, leaving, spec
 * `/ma players` - Get a list of all arena players.
 * `/ma players <arena>` - Get a list of arena players in the specified arena.
 * `/ma class <class>` - While in the lobby, manually pick the given class instead of punching signs.
+* `/ma ready` - While in the lobby, ready up as if punching the iron block.
 
 ### Admin commands ###
 
