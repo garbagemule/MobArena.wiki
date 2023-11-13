@@ -223,6 +223,7 @@ The settings-branch is quite extensive, and besides the `world`-node, it is basi
 * `pvp-enabled: [true|false]` - If true, players can damage each other in the arena.
 * `monster-infight: [true|false]` - If false, monsters will no longer damage each other.
 * `allow-teleporting: [true|false]` - If false, all warping to and from the arena region is blocked. Useful for preventing players from summoning other players into the arena for help.
+* `monster-teleporting: [true|false]` - If false, monsters such as Endermen cannot teleport around in the arena region. Note that this also allows monsters to teleport to unreachable areas, if any, in the arena region.
 * `spectate-on-death: [true|false]` - If false, players will not get warped to the spectator area, but instead be "kicked" from the arena (essentially a forced /ma leave).
 * `auto-leave-on-end: [true|false]` - If true, players waiting in the spectator area will automatically leave (as if they ran `/ma leave`) when the arena session ends.
 * `share-items-in-arena: [true|false]` - If false, players will not be able to drop items in the arena.
