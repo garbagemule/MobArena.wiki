@@ -4,6 +4,7 @@ Internally, MobArena works with what it calls _Things_. Things can essentially b
 
 - [Minecraft items](#items)
 - [Saved items](#saved-items)
+- [Chest items](#chest-items)
 - [Economy money](#economy-money)
 - [Commands](#commands)
 - [Permissions](#permissions)
@@ -91,6 +92,32 @@ It is possible to override the **amount** of a saved item in the same way amount
 
 - Saved items rely on the [ConfigurationSerializable](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/configuration/serialization/ConfigurationSerializable.html) functionality in the Bukkit API, which means it inherits all of its features and limitations.
 - Saved items take precedence over normal Minecraft items, which means it is possible to _override_ the meaning of `dirt` in the config-file. With great power comes great responsibility.
+
+# Chest Items
+
+- Syntax: `inv(w x y z i)` or `inv(w x y z i-j)` or `inv(w x y z all)`
+- Use in: Class items/armor, rewards, upgrade waves, supply waves, boss waves, entry fees
+
+If access to the config-file is limited or cumbersome, it might be easier to use in-game chests to store items.
+Items from chests and other containers can be referenced in the config-file by the world name and coordinates of the container as well as the container index or indices.
+
+The different syntax forms work as follows:
+
+- `inv(w x y z i)` references the item at index `i` in the container located at `x`, `y`, `z` in world `w`
+- `inv(w x y z i-j)` references all the items from index `i` to index `j` (both inclusive) in the container located at `x`, `y`, `z` in world `w`
+- `inv(w x y z all)` references all the items in the container located at `x`, `y`, `z` in world `w`
+
+### Examples
+
+| Syntax | Result |
+| ------ | ------ |
+| `inv(games 1 2 3 8)` | the item at index 8 in the chest at coordinates (1,2,3) in world `games` |
+| `inv(world 31 5 17 6-9)` | the four items at index 6 to 9 in the chest at coordinates (31,5,17) in world `world` |
+| `inv(ma 50 42 123 all)` | all items in the chest at coordinates (50,42,123) in world `ma` |
+
+### Notes
+
+- Chest items that reference multiple items (`i-j` and `all`) are internally transformed to [groups](#thing-grouping), which means they behave in the same way, e.g. when presented as rewards.
 
 # Economy Money
 
