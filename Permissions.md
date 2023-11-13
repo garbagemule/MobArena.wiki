@@ -194,4 +194,5 @@ Aside from arenas, classes, and commands, MobArena has the following additional 
 | Permission                    | Description                     |
 | ----------------------------- | ------------------------------- |
 | `mobarena.admin.teleport`     | Allows teleporting in arenas    |
+| `mobarena.admin.errors`       | Get notified on arena errors.   |
 | `mobarena.setup.leaderboards` | For setting up [[Leaderboards]] |
