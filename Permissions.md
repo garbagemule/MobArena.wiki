@@ -172,6 +172,9 @@ Parent node: `mobarena.setup`
 | `/ma classchest`        | `mobarena.setup.classchest`   |
 | `/ma listclasses`       | `mobarena.setup.classes`      |
 | `/ma autogenerate`      | `mobarena.setup.autogenerate` |
+| `/ma load-item`         | `mobarena.setup.loaditem`     |
+| `/ma save-item`         | `mobarena.setup.saveitem`     |
+| `/ma delete-item`       | `mobarena.setup.deleteitem`   |
 
 
 #### 5.4. LuckPerms Example

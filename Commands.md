@@ -48,3 +48,6 @@ Only ops (and the console, if it makes sense) can issue these commands. They inc
 * `/ma classchest <class>` - While looking at a chest, link the chest to the given class as a [[linked class chest|Class Chests]]. Linking a class chest means MobArena will always copy the items from the linked chest, regardless of any local class chests in arena lobbies. This is useful if you want a global class chest for a class.
 * `/ma auto-generate <arena>` - Auto-generate a new arena with the given name. The arena will be generated just below the player in the world they are standing in.
 * `/ma auto-degenerate <arena>` - Degenerate the arena with the given name, effectively restoring the patch that was "bulldozed" with the auto-generator.
+* `/ma load-item <identifier>` - Load the saved item named `<identifier>` into your hand.
+* `/ma save-item <identifier>` - Save the currently held item as `<identifier>` for use in the config-file.
+* `/ma delete-item <identifier>` - Delete the saved item named `<identifier>`.

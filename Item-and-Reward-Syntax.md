@@ -3,6 +3,7 @@
 Internally, MobArena works with what it calls _Things_. Things can essentially be anything, but the core plugin supports the following Things:
 
 - [Minecraft items](#items)
+- [Saved items](#saved-items)
 - [Economy money](#economy-money)
 - [Commands](#commands)
 - [Permissions](#permissions)
@@ -66,6 +67,30 @@ By adding enchantments to an **enchanted book** item, the enchantments are store
 - In Minecraft 1.8, potion data values are [numeric IDs](https://minecraftitemids.com/types/potion).
 - The potion prefixes `long_` and `strong_` are not supported on Minecraft versions prior to 1.13.
 - Splash potions are always called `splash_potion` in MobArena, even in builds for Minecraft 1.8.
+
+# Saved Items
+
+- Syntax: `<identifier>` or `<identifier>:<amount>`
+- Use in: Class items/armor, rewards, upgrade waves, supply waves, boss waves, entry fees
+
+For more complex items with lore and NBTs, it might be easier to just _save_ an in-game item to disk and reference it.
+To save the currently held item, use `/ma save-item <identifier>`, where `<identifier>` is a unique name (note that this command will overwrite existing saved items if the names clash).
+Use the `/ma load-item <identifier>` command to load an already saved item (overwrites whatever is currently held), and the `/ma delete-item <identifier>` command to delete saved items.
+
+Saved items are denoted by their **identifier** as defined by the `/ma save-item` command, and the identifiers follow the same naming convention as normal Minecraft item names.
+It is possible to override the **amount** of a saved item in the same way amounts are denoted on normal Minecraft items.
+
+### Examples
+
+| Syntax | Result |
+| ------ | ------ |
+| `cool_shield` | The item held when running `/ma save-item cool_shield` |
+| `bad_sword` | The item held when running `/ma save-item bad_sword` |
+
+### Notes
+
+- Saved items rely on the [ConfigurationSerializable](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/configuration/serialization/ConfigurationSerializable.html) functionality in the Bukkit API, which means it inherits all of its features and limitations.
+- Saved items take precedence over normal Minecraft items, which means it is possible to _override_ the meaning of `dirt` in the config-file. With great power comes great responsibility.
 
 # Economy Money
 
