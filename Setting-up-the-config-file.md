@@ -252,7 +252,7 @@ The settings-branch is quite extensive, and besides the `world`-node, it is basi
 * `display-timer-as-level: [true|false]` - When set to true, the players' level counter (above the experience bar) will be used to display the auto-start timer in the lobby. NOTE: Do not use this if `keep-exp` is set to true!
 * `use-scoreboards: [true|false]` - Whether to use scoreboards in MobArena or not.
 * `isolated-chat: [true|false]` - When set to true, all chat messages sent by arena players will be seen only by other arena players in the same arena. The arena players will still be able to see chat messages from other players on the server who aren't in an arena.
-* `announcer-type: [title|chat]` - Announce arena messages such as wave spawns and player deaths either as titles or in the chat window.
+* `announcer-type: [title|chat]` - Announce arena messages such as wave spawns, player deaths, and boss abilities either as titles or in the chat window.
 * `global-join-announce: [true|false]` - When set to true, MobArena will announce the `arena-join-global` message (see [[Announcements]]) to all players on the server when the first player joins an arena.
 * `global-end-announce: [true|false]` - When set to true, MobArena will announce the `arena-end-global` message (see [[Announcements]]) to all players on the server when an arena ends.
 * `show-death-messages: [true|false]` - When set to true, MobArena will announce death messages. When set to false, death messages for arena players are disabled.
