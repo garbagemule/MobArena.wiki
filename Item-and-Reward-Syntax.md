@@ -57,6 +57,7 @@ By adding enchantments to an **enchanted book** item, the enchantments are store
 | `splash_potion:speed:2` | 2x splash potions of Speed I |
 | `potion:long_speed:1` | 1x extended duration potion of Speed I |
 | `potion:strong_speed:3` | 3x potion of Speed II |
+| `tipped_arrow:poison:10` | 10x poison arrows |
 | `diamond_sword knockback:1` | 1x diamond sword with Knockback I |
 | `bow infinity:1;power:5` | 1x bow with Infinity and Power V |
 | `enchanted_book flame:2` | 1x enchanted book with Flame II in it |
