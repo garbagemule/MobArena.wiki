@@ -73,7 +73,7 @@ By adding enchantments to an **enchanted book** item, the enchantments are store
 # Saved Items
 
 - Syntax: `<identifier>` or `<identifier>:<amount>`
-- Use in: Class items/armor, rewards, upgrade waves, supply waves, boss waves, entry fees
+- Use in: Class items/armor, rewards, upgrade waves, entry fees
 
 For more complex items with lore and NBTs, it might be easier to just _save_ an in-game item to disk and reference it.
 To save the currently held item, use `/ma save-item <identifier>`, where `<identifier>` is a unique name (note that this command will overwrite existing saved items if the names clash).
@@ -97,7 +97,7 @@ It is possible to override the **amount** of a saved item in the same way amount
 # Chest Items
 
 - Syntax: `inv(w x y z i)` or `inv(w x y z i-j)` or `inv(w x y z all)`
-- Use in: Class items/armor, rewards, upgrade waves, supply waves, boss waves, entry fees
+- Use in: Class items/armor, rewards, upgrade waves, entry fees
 
 If access to the config-file is limited or cumbersome, it might be easier to use in-game chests to store items.
 Items from chests and other containers can be referenced in the config-file by the world name and coordinates of the container as well as the container index or indices.
