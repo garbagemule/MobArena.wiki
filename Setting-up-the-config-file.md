@@ -216,7 +216,7 @@ The settings-branch is quite extensive, and besides the `world`-node, it is basi
 * `clear-boss-before-next: [true|false]` - If true, no new waves will spawn before the current boss (if any) is dead.
 * `clear-wave-before-boss: [true|false]` - If true, a boss wave will not spawn until all previous monsters have been killed.
 * `clear-wave-leeway: <amount>` - The amount of mobs allowed to be alive before a wave is considered "cleared" when using the `clear-wave-before-next` and/or `clear-wave-before-boss` flags. Also affects `final-wave`.
-* `soft-restore: [true|false]` - If true, all destroyed blocks will be saved in a "repair list", which will be used to restore blocks at arena end. No data is saved to the harddrive. Note that this setting, if true, ignores the `protect` flag.
+* `soft-restore: [true|false]` - If true, blocks in the arena can be destroyed during a session, but all destroyed blocks will be saved in a "repair list", which will be used to restore the blocks at arena end. Note that the `protect` flag must also be true for this feature to work.
 * `soft-restore-drops: [true|false]` - If true, blocks destroyed by players will drop as items like they normally do (using pickaxes, spades, etc.). Note that this makes it very easy for classes with pickaxes to "mine the arena" and build forts.
 * `require-empty-inv-join: [true|false]` - If false, players' inventories will be saved upon joining, and restored upon death/leaving.
 * `require-empty-inv-spec: [true|false]` - If false, players can spectate the arena without having to empty their inventories.
