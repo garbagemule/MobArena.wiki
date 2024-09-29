@@ -1,7 +1,10 @@
 **On this page:**
-* [Building an arena](#building-an-arena)
-  * [About regions, warps, etc.](#about-regions-warps-etc)
-* [Setup Mode](#setup-mode)
+* [Arena Construction](#arena-construction)
+  * [Lobby](#lobby)
+  * [Arena Floor](#arena-floor)
+  * [Spectator Area](#spectator-area)
+* [Regions, Warps, and Points](#regions-warps-and-points)
+  * [Setup Mode](#setup-mode)
   * [Commands](#setup-mode-commands)
   * [The Toolbox](#the-toolbox)
     * [Regions](#regions-)
@@ -9,32 +12,64 @@
     * [Spawnpoints](#spawnpoints-)
     * [Chests](#chests-)
 
-# Building an arena
+**Note:** This page is about the requirements for the physical arena structure and setting up the regions, warps, and points. If you're looking for arena _settings_ or how to set up _classes_ or _waves_, check out the [[Setting up the config-file]] or [[Setting up the waves]] pages.
 
-A well-built arena consists of a **lobby** for class selection, an **arena floor**, and either a **spectator area** or an **exit point**. Let's go over each one...
-
-**Lobby:** The lobby is where your players will be selecting their classes when they join an arena. A well-formed lobby consists of _a sign for each class_, which the players will click to choose a given class, as well as an _iron block_, which the players will click when they are ready to start. The signs must have the name of the class on the first line (case-sensitive), but you can put whatever you want on the remaining three lines. Note that MobArena _does not_ "register" class sign creation, so you _will not_ get a confirmation message (if you do, it is another plugin interfering).
-
-**Arena floor:** This is where your players will be fighting monsters. The arena floor should be enclosed in walls, and possibly with a roof, such that the players and monsters have no way of getting out. This ensures that players won't be able to just wander out of the arena.
-
-**Spectator area:** When players want to spectate a session, they can use the `/ma spec` command to get warped to the spectator area of an arena. This is also where arena players are warped to when they die, if `spectate-after-death: true` in the config-file. The area should be designed so that it _is not_ possible for the spectators to wander out (into the arena or away from the area), because spectators are invincible.
-
-**Exit point:** Upon typing `/ma leave`, arena players and spectators will be warped to the location they joined from, unless the arena has an exit warp (optional). Using exit points, it is possible to control exactly where players go after a session.
-
-## About regions, warps, etc.
-
-Once our arena is built, it's time to set up the MobArena regions, warps, and points. Before we do so, let's take a look at what these things are and what MobArena uses them for...
-
-**Regions:** An arena needs an _arena region_, and optionally a _lobby region_. MobArena uses the arena region to make sure that players aren't cheating (by kicking them from the arena if they move outside the region), and to make sure that only MobArena's own mobs are spawned inside of it. MobArena is extremely xenophobic (afraid of strangers), so it tries its best to keep unwanted mobs out of the regions. If the regions of two arenas overlap, this can cause undefined behavior, so make sure they don't overlap! Regions are set using the Region tools.
-
-**Warps:** When players join a MobArena session, they are teleported to the _lobby warp_ inside the lobby, where they will _pick their class_ and ready up using the _ready block_ (block of iron). When everyone is ready, the players are teleported to the _arena warp_ inside of the arena. Spectators will be teleported to the _spectator warp_ in the spectator area, and when players leave an arena, they will either be teleported to where they joined from, or to the _exit warp_, if it has been set up. Warps are set using the Warps tool.
-
-**Spawnpoints:** The _spawnpoints_ of an arena are the locations where monsters can spawn from. MobArena will only spawn monsters from spawnpoints that have players nearby (in a 15-block radius). Note that the number of mobs spawned doesn't depend on how many spawnpoints an arena has - the number of mobs is determined by a formula (see [[Formulas]]) that only involves the wave number and player count (unless you use fixed amounts). Spawnpoints are added using the Spawnpoints tool.
-
-**Containers:** The _containers_ of an arena are locations of chests, dispensers, etc. which contain items that will be renewed when the arena ends. Only registered containers will have their contents renewed, so it is not enough to simply put a chest in the arena - it also needs to be registered using the Chests tool.
+Arenas are physical structures in the game world with an associated configuration of settings and data. This page explains how to build an arena construction that will work with MobArena (like arena boundaries and class signs in the lobby) and how to properly register the region, warps, and spawnpoints, so MobArena will recognize the arena and allow you to play in it.
 
 
-# Setup Mode
+
+# Arena Construction
+
+This section covers the requirements for the physical structure in the game world, including how to set up a lobby and a spectator area. It's possible to use pretty much any structure as an arena in MobArena, but the "standard" setup involves a lobby, an arena floor, and a spectator area. It's also possible to set an _optional_ exit warp to use instead of the spectator area. All of this is covered in the following sections.
+
+
+## Lobby
+
+When players join an arena, they will be teleported to the _lobby_ where they will _pick a class_ and _ready up_ before the arena session can start.
+
+A well-formed lobby is a separate structure from the arena floor itself (although it is possible to "embed" the lobby in the arena region). It should be "walled off" so players can't leave the lobby without typing `/ma leave`, and it should have the following:
+
+- A **class sign** for each class. The signs must have the name of the class on the first line (case-sensitive), but you can put whatever you want on the remaining lines.
+- An **iron block** for readying up. Any iron block will work, and you can place as many as you want.
+
+**Note:** MobArena does _not_ use registration of these signs and blocks, and you will _not_ get a confirmation message for placing a valid sign. If you do get a message, it is likely from another plugin interfering.
+
+Class signs are the original way to pick a class, but the `/ma class` command can also be used to pick a class, and you can use this command from command blocks and other plugins if you want to customize the class selection process. Note that omitting a sign for a class does not prevent a player from selecting that class (use [[Permissions]] to block access to classes). The same applies to the iron block and the `/ma ready` command.
+
+
+## Arena Floor
+
+This is the primary structure and where all the action takes place.
+
+The arena floor should be "walled off" so players and monsters can't leave the [region](#regions-) (if they do, they will eventually get kicked/removed). This includes installing a roof of sorts (use barrier blocks for "open sky" arenas).
+
+As a general rule of thumb, the smoothest arena designs are "colosseum"-style structures where the entire playing area is open and available from the start. Smaller structures are great for breaking up big floors and make for lots of fun play styles, but monsters tend to get stuck in maze-like structures with lots of walls and intricate paths.
+
+
+## Spectator Area
+
+When players want to spectate a session, they can use the `/ma spec` command to get warped to the spectator area of an arena. This is also where arena players are warped to when they die, if `spectate-after-death: true` in the config-file.
+
+The spectator area should be designed so that it _is not_ possible for the spectators to wander out (into the arena or away from the area), because spectators are invincible.
+
+If possible, try to design the arena in a way that allows the spectators to get close to the action to make it more entertaining to watch.
+
+
+
+# Regions, Warps, and Points
+
+With an eligible arena structure in place, we're ready to set up the regions, warps, and points that MobArena needs to know about in order to drive an arena session.
+
+**Regions:** An arena needs an _arena region_, and optionally a _lobby region_. MobArena uses the arena region to make sure that players aren't cheating (by kicking them from the arena if they move outside the region), and to make sure that only MobArena's own mobs are spawned inside of it. MobArena is extremely xenophobic, so it tries its best to keep unwanted mobs out of the regions. If the regions of two arenas overlap, this can cause undefined behavior, so make sure they don't overlap! Regions are set using the [Region](#regions-) tools.
+
+**Warps:** When players join a MobArena session, they are teleported to the _lobby warp_ inside the lobby. When everyone is ready, the players are teleported to the _arena warp_ inside of the arena. Spectators will be teleported to the _spectator warp_ in the spectator area, and when players leave an arena, they will either be teleported to where they joined from, or to the optional _exit warp_, if it has been set up. Warps are set using the [Warps](#warps-) tool.
+
+**Spawnpoints:** The _spawnpoints_ of an arena are the locations where monsters can spawn from. MobArena will only spawn monsters from spawnpoints that have players nearby (in a 15-block radius). Note that the number of mobs spawned doesn't depend on how many spawnpoints an arena has - the number of mobs is determined by a formula (see [[Formulas]]). Spawnpoints are added and removed using the [Spawnpoints](#spawnpoints-) tool.
+
+**Containers:** The _containers_ of an arena are locations of chests, dispensers, etc. which contain items that will be renewed when the arena ends. Only registered containers will have their contents renewed, so it is not enough to simply put a chest in the arena - it also needs to be registered using the [Chests](#chests-) tool.
+
+
+## Setup Mode
 
 We will set up the arena using _Setup Mode_. When we enter Setup Mode, MobArena will temporarily store our inventory and give us a set of golden tools (the _Toolbox_), each with a different function. We will also be able to _fly_, making moving around the arena a lot easier. Last, but not least, we will _not_ be able to chat or type normal commands while in Setup Mode, because Setup Mode starts an _isolated conversation_ with us.
 
@@ -42,10 +77,9 @@ We will set up the arena using _Setup Mode_. When we enter Setup Mode, MobArena 
 
 **To leave Setup Mode:** Type `done`.
 
-Note that if you have just installed MobArena, there will be a premade arena-node called `default` in the config-file already. If you want a different name, create a new arena first, and then remove the default arena by typing `/ma delarena default`.
+Note that if you have just installed MobArena, there will be a premade arena-node called `default` in the config-file already. If you want a different name, create a new arena first with `/ma addarena <name>`, and then remove the default arena by typing `/ma delarena default`.
 
 In the next section, we will take a look at the different commands available in Setup Mode...
-
 
 
 ## Setup Mode Commands
@@ -81,7 +115,6 @@ Valid regions: `ar` for the arena region, or `lr` for the lobby region
 Valid warps: `arena`, `lobby`, `spec`, `exit`  
 Valid points: `spawns` (or just `sp`) for spawnpoints, `chests` (or just `c`) for chests  
 **Example:** `show sp`
-
 
 
 ## The Toolbox
