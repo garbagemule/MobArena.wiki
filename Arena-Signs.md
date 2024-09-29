@@ -5,6 +5,8 @@
   * [Template Variables](#template-variables)
   * [Template States](#template-states)
 
+**Note:** Looking for information about setting up _class signs_? Check the [[Arena Setup]] page!
+
 Since v0.101, MobArena has native join, leave, and info signs. The signs use the templates stored in the `signs.yml` file in the MobArena plugin folder to display live information about specific arenas, and they recognize some of the different states that an arena can be in.
 
 
