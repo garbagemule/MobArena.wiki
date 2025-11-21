@@ -270,9 +270,9 @@ The rewards-section denotes which rewards the arena players can win in the arena
 
 **Note:** YAML is picky about how you type your items. Make sure you read the short [[Item and Reward Syntax]]-page and fully understand it before you attempt to modify the config file!
 
-The waves-branch is broken into `every`- and `after`-branches. The `every`-branch denotes rewards that the players can receive _every_ x waves (repeated). The `after`-branch denotes rewards that the player can receive _after_ wave x (only once) has "ended", i.e. right before the next wave spawns, or right before the session ends if wave x is the final wave. Note that **only one reward** is picked at random from the list.
+The waves-branch is broken into `every`-, `after`-, and `tiers`-branches. The `every`-branch denotes rewards that the players can receive _every_ x waves (repeated). The `after`-branch denotes rewards that the player can receive _after_ wave x (only once) has "ended", i.e. right before the next wave spawns, or right before the session ends if wave x is the final wave. The `tiers`-branch denotes rewards that replace each other as the session progresses, i.e. the rewards from the highest wave reached are the ones granted. Note that **only one reward** is picked at random from the list, but you can use [[Thing grouping|Item-and-Reward-Syntax#thing-grouping]] to grant _sets_ of rewards.
 
-In the following example, players will receive either four arrows or a gold bar every 3 waves (3, 6, 9, 12, etc.), and a diamond every 10 waves (10, 20, 30, etc.), as well as an iron tool on wave 7 (only on wave 7), a diamond sword on wave 19 (only on wave 19), and 200 currency units on wave 20:
+In the following example, players will receive either four arrows or a gold bar _every_ 3 waves (3, 6, 9, 12, etc.), and a diamond _every_ 10 waves (10, 20, 30, etc.), as well as an iron tool _after_ wave 7 (only wave 7, not wave 14), a diamond sword _after_ wave 19, and 200 currency units _after_ wave 20. For the tiered rewards, if a player makes it to wave 10, they will get one random iron armor piece, but if they make it to wave 20, they _instead_ get the whole set, and if they make it to wave 30, they get a diamond armor set _instead_ of the iron armor set:
 
     rewards:
       waves:
@@ -283,6 +283,10 @@ In the following example, players will receive either four arrows or a gold bar 
           '7': iron_shovel, iron_hoe, iron_axe, iron_pickaxe
           '19': diamond_sword
           '20': $200
+        tiers:
+          '10': iron_boots, iron_leggings, iron_chestplate, iron_helmet
+          '20': all(iron_boots, iron_leggings, iron_chestplate, iron_helmet)
+          '30': all(diamond_boots, diamond_leggings, diamond_chestplate, diamond_helmet)
 
 **Note:** The wave numbers **must be enclosed by apostrophes** (e.g. `'7':`, not `7:`), or YAML will throw errors. If you aren't sure how to do it, just copy one of the other lines and change the wave number and the items.
 
